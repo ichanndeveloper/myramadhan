@@ -149,16 +149,10 @@
     <section data-page="profil" class="hidden">
       <div class="card text-center">
         <div class="relative w-32 h-32 mx-auto mb-3">
-  <img id="avatar" alt="Foto profil pembuat"
-    src="unnamed.jpg"
-    class="w-32 h-32 rounded-full border-4 border-gold object-cover" />
-</div>
-        <label class="btn inline-block cursor-pointer">
-          <i data-lucide="camera" class="inline w-4 h-4"></i>
-          Ganti Foto dari Perangkat
-          <input type="file" accept="image/*" data-act="photo" class="hidden" />
-        </label>
-        <p class="text-[0.65rem] text-slate-400 mt-2">Maksimal 1 MB. Foto disimpan di perangkat Anda.</p>
+          <img id="avatar" alt="Foto profil pembuat"
+            src="unnamed.jpg"
+            class="w-32 h-32 rounded-full border-4 border-gold object-cover" />
+        </div>
 
         <!-- GANTI: nama dan bio singkat Anda -->
         <h2 class="text-xl font-extrabold mt-4">by Ahmad Ikhsan Mubarok</h2>
@@ -208,8 +202,6 @@ const DAY_MS = 864e5;
 const START_MS = Date.UTC(2027, 1, 8);      // 1 Ramadhan 1448 H (perkiraan: Senin, 8 Februari 2027)
 const QURAN_PAGES = 604;                     // Mushaf standar 604 halaman
 const IDUL_FITRI = '2027-03-10';             // Perkiraan 1 Syawal 1448 H (untuk batas zakat fitrah)
-const DEFAULT_AVATAR = 'unnamed.jpg';
-// GANTI jika ingin mengganti foto default (salin URL di atas dan tempel di sini, atau gunakan tombol unggah di tab Profil)
 
 const CITIES = {
   malang:   { name: 'Kota Malang',  lat: -7.9666, lng: 112.6326 },
@@ -240,7 +232,6 @@ function defaultState() {
     zakat: { anggota: 1, harga: 15000, dibayar: false },
     fidyah: { biaya: 25000, manual: null, dibayar: false },
     qadhaLunas: 0,
-    photo: null,
     days: {}
   };
 }
@@ -872,12 +863,6 @@ function renderStatistik() {
 /* =========================================================
    RENDER UTAMA
    ========================================================= */
-function applyPhoto() {
-  const av = document.getElementById('avatar');
-  if (!av) return;
-  av.src = state.photo || DEFAULT_AVATAR;
-}
-
 function updateHeader() {
   const online = !!cache[state.city + '|2027-02-08'];
   document.getElementById('headerStatus').textContent =
@@ -902,7 +887,6 @@ function renderAll() {
   else if (currentTab === 'zakat') renderZakat();
   else if (currentTab === 'statistik') renderStatistik();
 
-  applyPhoto();
   updateHeader();
   if (window.lucide) lucide.createIcons();
 }
@@ -1026,19 +1010,6 @@ document.addEventListener('change', (e) => {
       state.qadhaLunas = Math.max(0, Math.floor(Number(el.value)) || 0);
       commit();
       break;
-    case 'photo': {
-      const file = el.files && el.files[0];
-      if (!file) break;
-      if (file.size > 1024 * 1024) {
-        toast('Ukuran foto maksimal 1 MB.');
-        el.value = '';
-        break;
-      }
-      const reader = new FileReader();
-      reader.onload = () => { state.photo = reader.result; commit(); toast('Foto profil diperbarui.'); };
-      reader.readAsDataURL(file);
-      break;
-    }
   }
 });
 
@@ -1063,3 +1034,4 @@ refreshJadwal();
 </script>
 </body>
 </html>
+```[cite: 1]
