@@ -7,8 +7,8 @@
   "theme_color": "#059669",
   "icons": [
     {
-      "src": "icon.jpg",
-      "type": "image/jpg"
+      "src": "icon.png",
+      "type": "image/png"
     }
   ]
 }
